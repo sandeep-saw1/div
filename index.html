@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DIVIYA CEMENT AGENCY | complete hardware store</title>
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+    }
+
+    body {
+      background: #f0f5fa;
+      scroll-behavior: smooth;
+    }
+
+    /* ===== FULLY RESPONSIVE NAVBAR WITH HAMBURGER MENU ===== */
+    nav {
+      background: rgba(11, 43, 74, 0.95);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 30px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+      border-bottom: 1px solid rgba(255, 193, 7, 0.3);
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: 800;
+      background: linear-gradient(135deg, #ffc107, #ffdd77);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      white-space: nowrap;
+    }
+
+    .hamburger {
+      display: none;
+      font-size: 28px;
+      cursor: pointer;
+      color: #ffc107;
+    }
+
+    .menu {
+      display: flex;
+      gap: 25px;
+      align-items: center;
+      transition: 0.3s;
+    }
+
+    .menu a {
+      color: #eee;
+      text-decoration: none;
+      font-weight: 600;
+      position: relative;
+      padding: 8px 0;
+      font-size: 1rem;
+    }
+
+    .menu a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0%;
+      height: 3px;
+      background: #ffc107;
+      transition: 0.3s;
+    }
+
+    .menu a:hover::after {
+      width: 100%;
+    }
+
+    .menu a:hover {
+      color: #ffc107;
+    }
+
+    /* ===== ATTRACTIVE CART BADGE ===== */
+    .cart-badge {
+      background: linear-gradient(145deg, #ffc107, #ffb300);
+      color: #0b2b4a;
+      padding: 10px 22px;
+      border-radius: 60px;
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 0 0 20px #ffc107, 0 4px 15px rgba(0,0,0,0.3);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border: 2px solid rgba(255,255,255,0.3);
+      animation: cartPulse 2s infinite;
+      white-space: nowrap;
+    }
+
+    @keyframes cartPulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); box-shadow: 0 0 30px #ffc107; }
+      100% { transform: scale(1); }
+    }
+
+    .cart-badge:hover {
+      transform: scale(1.08);
+      background: linear-gradient(145deg, #ffd966, #ffc107);
+      box-shadow: 0 0 35px #ffc107;
+      animation: none;
+    }
+
+    /* ===== LOGIN / LOGOUT BUTTONS ===== */
+    .auth-badge {
+      background: linear-gradient(145deg, #28a745, #218838);
+      color: white;
+      padding: 10px 22px;
+      border-radius: 60px;
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 0 0 15px #28a745;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border: 2px solid rgba(255,255,255,0.3);
+    }
+
+    .auth-badge.logout {
+      background: linear-gradient(145deg, #dc3545, #c82333);
+      box-shadow: 0 0 15px #dc3545;
+    }
+
+    .auth-badge:hover {
+      transform: scale(1.05);
+    }
+
+    /* ----- hero section ----- */
+    .hero {
+      height: 90vh;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('https://images.pexels.com/photos/159306/construction-site-build-construction-work-159306.jpeg?auto=compress&cs=tinysrgb&w=1600');
+      background-size: cover;
+      background-position: center;
+      filter: brightness(0.4);
+      animation: slowZoom 20s infinite alternate;
+    }
+
+    @keyframes slowZoom {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.08); }
+    }
+
+    .hero-content {
+      position: relative;
+      color: white;
+      max-width: 900px;
+      padding: 30px;
+      animation: floatUp 1.5s ease;
+    }
+
+    @keyframes floatUp {
+      0% { opacity: 0; transform: translateY(50px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero h1 {
+      font-size: 5rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #fff, #ffc107);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      font-size: 1.8rem;
+      margin: 20px 0 30px;
+    }
+
+    .hero-btn {
+      padding: 16px 42px;
+      background: #ffc107;
+      border: none;
+      font-size: 1.3rem;
+      font-weight: 700;
+      border-radius: 60px;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 0 8px 25px #ffc107;
+    }
+
+    .hero-btn:hover {
+      background: #ffaa00;
+      transform: scale(1.07);
+      box-shadow: 0 15px 35px #ffc107;
+    }
+
+    /* ===== LOGIN PAGE STYLES ===== */
+    .auth-section {
+      min-height: 80vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+
+    .auth-container {
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+      padding: 40px;
+      width: 100%;
+      max-width: 400px;
+      animation: slideIn 0.5s ease;
+    }
+
+    @keyframes slideIn {
+      0% { transform: translateY(-30px); opacity: 0; }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+
+    .auth-container h2 {
+      color: #333;
+      margin-bottom: 30px;
+      text-align: center;
+      font-size: 2rem;
+    }
+
+    .auth-container h2 i {
+      color: #ffc107;
+      margin-right: 10px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      color: #555;
+      font-weight: 600;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 12px 15px;
+      border: 2px solid #ddd;
+      border-radius: 10px;
+      font-size: 1rem;
+      transition: 0.3s;
+    }
+
+    .form-group input:focus {
+      border-color: #ffc107;
+      outline: none;
+      box-shadow: 0 0 10px rgba(255,193,7,0.3);
+    }
+
+    .auth-btn {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(145deg, #ffc107, #ffb300);
+      border: none;
+      border-radius: 10px;
+      color: #0b2b4a;
+      font-weight: 800;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: 0.3s;
+      margin-top: 20px;
+    }
+
+    .auth-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(255,193,7,0.3);
+    }
+
+    .auth-link {
+      text-align: center;
+      margin-top: 20px;
+      color: #666;
+    }
+
+    .auth-link a {
+      color: #ffc107;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .auth-link a:hover {
+      text-decoration: underline;
+    }
+
+    /* ===== CONTACT PAGE STYLES ===== */
+    .contact-section {
+      padding: 70px 60px;
+      background: #e9f0f9;
+    }
+
+    .contact-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .contact-info {
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+
+    .contact-info h3 {
+      font-size: 2rem;
+      color: #0b2b4a;
+      margin-bottom: 30px;
+    }
+
+    .contact-info h3 i {
+      color: #ffc107;
+      margin-right: 10px;
+    }
+
+    .contact-detail {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 25px;
+      padding: 15px;
+      background: #f8f9fa;
+      border-radius: 10px;
+      transition: 0.3s;
+    }
+
+    .contact-detail:hover {
+      transform: translateX(10px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .contact-detail i {
+      font-size: 24px;
+      color: #ffc107;
+      width: 40px;
+      text-align: center;
+    }
+
+    .contact-detail p {
+      font-size: 1.1rem;
+      color: #333;
+    }
+
+    .contact-form {
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+
+    .contact-form h3 {
+      font-size: 2rem;
+      color: #0b2b4a;
+      margin-bottom: 30px;
+    }
+
+    .contact-form h3 i {
+      color: #ffc107;
+      margin-right: 10px;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 12px 15px;
+      margin-bottom: 20px;
+      border: 2px solid #ddd;
+      border-radius: 10px;
+      font-size: 1rem;
+      transition: 0.3s;
+    }
+
+    .contact-form textarea {
+      height: 120px;
+      resize: vertical;
+    }
+
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      border-color: #ffc107;
+      outline: none;
+      box-shadow: 0 0 10px rgba(255,193,7,0.3);
+    }
+
+    .submit-btn {
+      background: linear-gradient(145deg, #ffc107, #ffb300);
+      color: #0b2b4a;
+      padding: 14px 30px;
+      border: none;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: 0.3s;
+      width: 100%;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(255,193,7,0.3);
+    }
+
+    /* ----- product cards (same as before) ----- */
+    section {
+      padding: 70px 60px;
+    }
+
+    h2 {
+      font-size: 3rem;
+      color: #0b2b4a;
+      margin-bottom: 40px;
+      border-left: 12px solid #ffc107;
+      padding-left: 30px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.9);
+      backdrop-filter: blur(4px);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+      transition: all 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+      border: 1px solid rgba(255, 193, 7, 0.3);
+      opacity: 0;
+      animation: cardRise 0.7s forwards;
+    }
+
+    @keyframes cardRise {
+      0% { opacity: 0; transform: translateY(40px) scale(0.95); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .card:hover {
+      transform: translateY(-12px) scale(1.02);
+      box-shadow: 0 25px 35px -10px #ffc10799;
+      border-color: #ffc107;
+    }
+
+    .card img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      transition: 0.5s;
+    }
+
+    .card:hover img {
+      transform: scale(1.05);
+    }
+
+    .card-body {
+      padding: 15px 12px 18px;
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .company-badge {
+      display: inline-block;
+      background: #0b2b4a;
+      color: white;
+      padding: 3px 10px;
+      border-radius: 30px;
+      font-size: 0.75rem;
+      margin: 3px 0 6px;
+    }
+
+    .spec-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 8px 0;
+      font-size: 0.85rem;
+      color: #2c3e50;
+    }
+
+    .spec-row i {
+      color: #ffc107;
+      width: 18px;
+    }
+
+    .price-block {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 10px 0;
+    }
+
+    .current-price {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #c0392b;
+    }
+
+    .old-price {
+      text-decoration: line-through;
+      color: #7f8c8d;
+      font-size: 0.9rem;
+    }
+
+    .discount {
+      background: #27ae60;
+      color: white;
+      padding: 3px 8px;
+      border-radius: 20px;
+      font-weight: 600;
+      font-size: 0.8rem;
+    }
+
+    .btn {
+      background: #0b2b4a;
+      color: white;
+      padding: 10px 0;
+      width: 100%;
+      border: none;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn:hover {
+      background: #ffc107;
+      color: #0b2b4a;
+    }
+
+    /* ----- cart sidebar ----- */
+    .cart {
+      position: fixed;
+      right: -400px;
+      top: 0;
+      height: 100vh;
+      width: 380px;
+      background: rgba(255,255,255,0.98);
+      backdrop-filter: blur(10px);
+      box-shadow: -10px 0 30px rgba(0,0,0,0.3);
+      padding: 30px;
+      transition: 0.4s ease-in-out;
+      z-index: 2000;
+      overflow-y: auto;
+      border-radius: 40px 0 0 40px;
+    }
+
+    .cart.open {
+      right: 0;
+    }
+
+    .cart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #ffc107;
+      padding-bottom: 15px;
+    }
+
+    .close-cart {
+      font-size: 2.5rem;
+      cursor: pointer;
+      color: #0b2b4a;
+    }
+
+    .cart-item {
+      display: flex;
+      gap: 15px;
+      margin: 20px 0;
+      border-bottom: 1px solid #ddd;
+      padding-bottom: 15px;
+    }
+
+    .cart-item-img {
+      width: 70px;
+      height: 70px;
+      border-radius: 20px;
+      object-fit: cover;
+    }
+
+    .cart-qty button {
+      background: #0b2b4a;
+      color: white;
+      border: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+
+    /* ----- whatsapp floating button ----- */
+    .whatsapp {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      background: #25D366;
+      color: white;
+      font-size: 28px;
+      padding: 18px;
+      border-radius: 50%;
+      box-shadow: 0 8px 20px #25D36699;
+      transition: 0.3s;
+      z-index: 999;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+
+    .whatsapp:hover {
+      transform: scale(1.15);
+    }
+
+    /* ===== MAP SECTION ===== */
+    .map-section {
+      padding: 40px 60px;
+      background: #e9f0f9;
+    }
+    .map-container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      border-radius: 30px;
+      overflow: hidden;
+      box-shadow: 0 20px 30px rgba(0,0,0,0.2);
+      border: 4px solid #ffc107;
+    }
+    .map-container iframe {
+      width: 100%;
+      height: 450px;
+      display: block;
+      border: none;
+    }
+
+    /* ===== ENHANCED FOOTER ===== */
+    footer {
+      background: #0a1e2f;
+      color: white;
+      padding: 50px 60px 20px;
+      border-radius: 60px 60px 0 0;
+      margin-top: 20px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+
+    .footer-col h4 {
+      color: #ffc107;
+      font-size: 1.3rem;
+      margin-bottom: 20px;
+      position: relative;
+      padding-bottom: 10px;
+    }
+
+    .footer-col h4::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 50px;
+      height: 3px;
+      background: #ffc107;
+    }
+
+    .footer-col p {
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .footer-col i {
+      color: #ffc107;
+      width: 25px;
+    }
+
+    .footer-col a {
+      color: #ddd;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .footer-col a:hover {
+      color: #ffc107;
+      padding-left: 5px;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .social-links a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 50%;
+      color: white;
+      font-size: 1.2rem;
+      transition: 0.3s;
+    }
+
+    .social-links a:hover {
+      background: #ffc107;
+      color: #0b2b4a;
+      transform: translateY(-5px);
+    }
+
+    .newsletter {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .newsletter input {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+    }
+
+    .newsletter button {
+      background: #ffc107;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .newsletter button:hover {
+      background: #ffaa00;
+    }
+
+    .copyright {
+      text-align: center;
+      border-top: 1px solid #2c3e50;
+      padding-top: 25px;
+      margin-top: 30px;
+      color: #aaa;
+    }
+
+    /* ===== PAGE VISIBILITY ===== */
+    .page {
+      display: none;
+    }
+
+    .page.active-page {
+      display: block;
+    }
+
+    /* ===== RESPONSIVE DESIGN ===== */
+    @media (max-width: 992px) {
+      nav { padding: 16px 25px; }
+      .menu { gap: 15px; }
+      .contact-container { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 768px) {
+      .hamburger { display: block; }
+      .menu {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: rgba(11, 43, 74, 0.98);
+        backdrop-filter: blur(12px);
+        flex-direction: column;
+        padding: 20px;
+        gap: 20px;
+        transform: translateY(-150%);
+        opacity: 0;
+        visibility: hidden;
+        transition: 0.4s;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        border-bottom: 2px solid #ffc107;
+      }
+      .menu.active {
+        transform: translateY(0);
+        opacity: 1;
+        visibility: visible;
+      }
+      .menu a, .auth-badge, .cart-badge { width: 100%; text-align: center; justify-content: center; }
+      .hero h1 { font-size: 3rem; }
+      .contact-section { padding: 40px 20px; }
+    }
+
+    @media (max-width: 576px) {
+      nav { padding: 12px 20px; }
+      .logo { font-size: 18px; }
+      .hero h1 { font-size: 2.2rem; }
+      .auth-container { padding: 30px 20px; }
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVIGATION with hamburger menu -->
+<nav>
+  <div class="logo">
+    <i class="fa-solid fa-truck"></i> DIVIYA CEMENT
+  </div>
+  <div class="hamburger" onclick="toggleMenu()">
+    <i class="fa fa-bars"></i>
+  </div>
+  <div class="menu" id="navbarMenu">
+    <a href="#" onclick="showPage('home'); closeMenu()">Home</a>
+    <a href="#cement" onclick="showPage('home'); closeMenu()">Products</a>
+    <a href="#" onclick="showPage('contact'); closeMenu()">Contact</a>
+    <div class="auth-badge" id="loginBtn" onclick="showPage('login'); closeMenu()">
+      <i class="fa fa-sign-in-alt"></i> Login
+    </div>
+    <div class="auth-badge logout" id="logoutBtn" style="display: none;" onclick="logout(); closeMenu()">
+      <i class="fa fa-sign-out-alt"></i> Logout
+    </div>
+    <div class="cart-badge" onclick="toggleCart()">
+      <i class="fa fa-shopping-cart"></i> 
+      <span>Cart</span>
+      <span class="cart-count" id="count">0</span>
+    </div>
+  </div>
+</nav>
+
+<!-- HOME PAGE -->
+<div id="home" class="page active-page">
+  <!-- HERO with parallax & stats -->
+  <div class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <h1>Build Your Dream House</h1>
+      <p>Cement • Steel • Electrical • Plumbing</p>
+      <button class="hero-btn" onclick="document.getElementById('cement').scrollIntoView({behavior:'smooth'}); closeMenu();">
+        Explore Products <i class="fa fa-arrow-right"></i>
+      </button>
+
+      <div class="stats">
+        <div class="stat-item"><span class="stat-num">5000+</span><br>Happy clients</div>
+        <div class="stat-item"><span class="stat-num">100+</span><br>Brands</div>
+        <div class="stat-item"><span class="stat-num">24/7</span><br>Support</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CEMENT SECTION -->
+  <section id="cement">
+    <h2><i class="fa fa-hard-hat"></i> Cement (ACC · Ambuja · UltraTech · more)</h2>
+    <div class="grid" id="cementGrid"></div>
+  </section>
+
+  <!-- STEEL SECTION -->
+  <section id="steel">
+    <h2><i class="fa fa-bars"></i> Steel / Sariya (Tata · JSW · SAIL · Vizag)</h2>
+    <div class="grid" id="steelGrid"></div>
+  </section>
+
+  <!-- ELECTRICAL SECTION -->
+  <section id="electrical">
+    <h2><i class="fa fa-bolt"></i> Electrical (Anchor · Polycab · Havells · Finolex)</h2>
+    <div class="grid" id="electricalGrid"></div>
+  </section>
+
+  <!-- PLUMBING SECTION -->
+  <section id="plumbing">
+    <h2><i class="fa fa-wrench"></i> Plumbing (Astral · Supreme · Jaquar · Cera)</h2>
+    <div class="grid" id="plumbingGrid"></div>
+  </section>
+
+  <!-- GOOGLE MAP SECTION -->
+  <section class="map-section">
+    <h2 style="margin-bottom:30px;"><i class="fa fa-map-marker-alt"></i> Our Location</h2>
+    <div class="map-container">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2108.951040507175!2d85.72272019594558!3d24.339090323001297!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39f39bb0bfd1e22d%3A0x681c867510bf5951!2sDivya%20cement%20agency!5e0!3m2!1sen!2sin!4v1773494349542!5m2!1sen!2sin" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </section>
+</div>
+
+<!-- LOGIN PAGE -->
+<div id="login" class="page">
+  <section class="auth-section">
+    <div class="auth-container">
+      <h2><i class="fa fa-sign-in-alt"></i> Login</h2>
+      <form onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label><i class="fa fa-envelope"></i> Email</label>
+          <input type="email" placeholder="Enter your email" required>
+        </div>
+        <div class="form-group">
+          <label><i class="fa fa-lock"></i> Password</label>
+          <input type="password" placeholder="Enter your password" required>
+        </div>
+        <button type="submit" class="auth-btn">Login <i class="fa fa-arrow-right"></i></button>
+        <div class="auth-link">
+          Don't have an account? <a href="#" onclick="alert('Signup feature coming soon!')">Sign up</a>
+        </div>
+      </form>
+    </div>
+  </section>
+</div>
+
+<!-- CONTACT PAGE -->
+<div id="contact" class="page">
+  <section class="contact-section">
+    <div class="contact-container">
+      <div class="contact-info">
+        <h3><i class="fa fa-address-card"></i> Get in Touch</h3>
+        <div class="contact-detail">
+          <i class="fa fa-map-marker-alt"></i>
+          <p>Nandodih, Koderma, Jharkhand - 825410</p>
+        </div>
+        <div class="contact-detail">
+          <i class="fa fa-phone"></i>
+          <p>+91 98765 43210 <br> 1800-233-0000 (Toll Free)</p>
+        </div>
+        <div class="contact-detail">
+          <i class="fa fa-envelope"></i>
+          <p>info@diviya.in <br> support@diviya.in</p>
+        </div>
+        <div class="contact-detail">
+          <i class="fa fa-clock"></i>
+          <p>Monday - Saturday: 8am - 8pm<br>Sunday: 10am - 5pm</p>
+        </div>
+      </div>
+      <div class="contact-form">
+        <h3><i class="fa fa-paper-plane"></i> Send Message</h3>
+        <form onsubmit="event.preventDefault(); alert('Message sent! We\'ll contact you soon.');">
+          <input type="text" placeholder="Your Name" required>
+          <input type="email" placeholder="Your Email" required>
+          <input type="text" placeholder="Subject">
+          <textarea placeholder="Your Message" required></textarea>
+          <button type="submit" class="submit-btn">Send Message <i class="fa fa-paper-plane"></i></button>
+        </form>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- CART SIDEBAR -->
+<div class="cart" id="cart">
+  <div class="cart-header">
+    <h3><i class="fa fa-shopping-cart"></i> Your Cart</h3>
+    <span class="close-cart" onclick="toggleCart()">&times;</span>
+  </div>
+  <div id="cartItems"></div>
+  <h3 style="margin-top:25px;">Total ₹ <span id="total">0</span></h3>
+</div>
+
+<!-- WHATSAPP FLOATING -->
+<a href="https://wa.me/919876543210" class="whatsapp">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<!-- ENHANCED FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <h4>About Us</h4>
+      <p><i class="fa fa-building"></i> Diviya Cement Agency</p>
+      <p><i class="fa fa-calendar"></i> Est. 1998</p>
+      <p><i class="fa fa-trophy"></i> 25+ Years of Trust</p>
+      <p><i class="fa fa-users"></i> 5000+ Happy Customers</p>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <p><a href="#" onclick="showPage('home'); closeMenu()"><i class="fa fa-home"></i> Home</a></p>
+      <p><a href="#cement" onclick="showPage('home')"><i class="fa fa-hard-hat"></i> Cement</a></p>
+      <p><a href="#steel" onclick="showPage('home')"><i class="fa fa-bars"></i> Steel</a></p>
+      <p><a href="#electrical" onclick="showPage('home')"><i class="fa fa-bolt"></i> Electrical</a></p>
+      <p><a href="#plumbing" onclick="showPage('home')"><i class="fa fa-wrench"></i> Plumbing</a></p>
+    </div>
+    <div class="footer-col">
+      <h4>Contact Info</h4>
+      <p><i class="fa fa-map-marker-alt"></i> Nandodih, Koderma</p>
+      <p><i class="fa fa-phone"></i> +91 98765 43210</p>
+      <p><i class="fa fa-phone"></i> 1800-233-0000</p>
+      <p><i class="fa fa-envelope"></i> info@diviya.in</p>
+    </div>
+    <div class="footer-col">
+      <h4>Newsletter</h4>
+      <p>Subscribe for latest offers</p>
+      <div class="newsletter">
+        <input type="email" placeholder="Your email">
+        <button onclick="alert('Subscribed successfully!')"><i class="fa fa-paper-plane"></i></button>
+      </div>
+      <div class="social-links">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+        <a href="#"><i class="fab fa-whatsapp"></i></a>
+      </div>
+    </div>
+  </div>
+  <div class="copyright">
+    <p>© 2026 Diviya Cement Agency. All rights reserved. | Designed with <i class="fa fa-heart" style="color: #ffc107;"></i> in Jharkhand</p>
+  </div>
+</footer>
+
+<script>
+  // PRODUCT DATABASE (same as before)
+  const products = [
+    { id: 1, name: 'ACC Gold 53 Grade', company: 'ACC', price: 365, img: 'https://images.jdmagicbox.com/quickquotes/images_main/acc-gold-range-f2r-superfast-cement-2227226451-cgdyqohh.jpg', cat: 'cement', weight: '50 kg', type: 'OPC 53', discount: '5%' },
+    { id: 2, name: 'Ambuja Plus PPC', company: 'Ambuja', price: 350, img: 'https://5.imimg.com/data5/SELLER/Default/2023/7/325477834/NI/IB/SB/61633134/ambuja-plus-cement.jpg', cat: 'cement', weight: '50 kg', type: 'PPC', discount: '8%' },
+    { id: 3, name: 'UltraTech Super', company: 'UltraTech', price: 375, img: 'https://apnagharbanao.in:4000/uploads/33081-1695636371559.jpeg', cat: 'cement', weight: '50 kg', type: 'Composite', discount: '6%' },
+    { id: 4, name: 'JK Lakshmi Pro', company: 'JK Lakshmi', price: 340, img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRueCk98x1Sk_OfbJeyW413RZ-QSgndhjsghg&s', cat: 'cement', weight: '50 kg', type: 'PPC', discount: '7%' },
+    { id: 5, name: 'Binani Cement', company: 'Binani', price: 335, img: 'https://5.imimg.com/data5/HL/PW/MY-1382419/binali-cement.jpg', cat: 'cement', weight: '50 kg', type: 'PPC', discount: '10%' },
+    { id: 6, name: 'Ramco PPC', company: 'Ramco', price: 345, img: 'https://5.imimg.com/data5/SELLER/Default/2024/10/460621174/CM/QM/EJ/11612223/ramco-cement-pcc-500x500.webp', cat: 'cement', weight: '50 kg', type: 'PPC', discount: '5%' },
+    { id: 7, name: 'Dalmia DSP', company: 'Dalmia', price: 355, img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR_cXYwRAPEJovACatXypcGItk5tvjzUE_O5A&s', cat: 'cement', weight: '50 kg', type: 'OPC 53', discount: '8%' },
+    { id: 8, name: 'Shree Cement Ultra', company: 'Shree', price: 360, img: 'https://5.imimg.com/data5/SELLER/Default/2021/11/QR/RK/JP/28487226/shree-cement-price-in-gurgaon.png', cat: 'cement', weight: '50 kg', type: 'OPC 43', discount: '7%' },
+    { id: 9, name: 'Bharathi Cement', company: 'Bharathi', price: 348, img: 'https://images.jdmagicbox.com/quickquotes/images_main/bharathi-cement-2189112967-pp0j787t.jpg', cat: 'cement', weight: '50 kg', type: 'OPC 53', discount: '9%' },
+    { id: 10, name: 'ACC Suraksha Waterproof', company: 'ACC', price: 390, img: 'https://5.imimg.com/data5/SELLER/Default/2023/3/295934586/DI/DQ/CQ/35959679/acc-suraksha-power-cement.jpg', cat: 'cement', weight: '50 kg', type: 'Waterproof', discount: '4%' },
+    { id: 11, name: 'Tata Tiscon FE550', company: 'Tata Steel', price: 680, img: 'https://5.imimg.com/data5/SELLER/Default/2025/12/570301173/RW/HO/HS/257733873/tata-tiscon-tmt-bar-fe-550-20mm-500x500.png', cat: 'steel', weight: '12mm', type: 'FE550', discount: '7%' },
+    { id: 12, name: 'JSW FE500', company: 'JSW', price: 650, img: 'data:image/jpeg;base64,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', cat: 'steel', weight: '16mm', type: 'FE500', discount: '8%' },
+    { id: 13, name: 'SAIL TMT', company: 'SAIL', price: 640, img: 'https://www.meenakshiconstructionsuppliers.com/wp-content/uploads/2024/02/sail-tmt-bars-mcs-construction-suppliers-dealers-bengaluru.jpg', cat: 'steel', weight: '10mm', type: 'FE500', discount: '10%' },
+    { id: 15, name: 'Jindal Panther', company: 'Jindal', price: 670, img: 'https://5.imimg.com/data5/SELLER/Default/2021/1/XS/RN/NX/27203777/jindal-panther-tmt-bars-steel-rod.jpg', cat: 'steel', weight: '12mm', type: 'FE600', discount: '5%' },
+    { id: 16, name: 'Kamdhenu Sariya', company: 'Kamdhenu', price: 625, img: 'https://apnagharbanao.in:4000/uploads/78974-1703920945117.jpg', cat: 'steel', weight: '8mm', type: 'FE500', discount: '12%' },
+    { id: 17, name: 'Anchor Roma Switch', company: 'Anchor', price: 98, img: 'https://5.imimg.com/data5/CT/JQ/MY-7898518/anchor-modular-switches-500x500.jpg', cat: 'electrical', type: '1-way switch', discount: '10%' },
+    { id: 18, name: 'Polycab 1.5mm Wire', company: 'Polycab', price: 1250, img: 'https://rukminim2.flixcart.com/image/480/640/xif0q/electrical-wire/j/t/k/-original-imagqy2yyjbmwmas.jpeg?q=90', cat: 'electrical', type: 'FR wire (roll)', discount: '8%' },
+    { id: 19, name: 'Havells MCB 16A', company: 'Havells', price: 185, img: 'https://5.imimg.com/data5/SELLER/Default/2022/1/MK/CX/SJ/25679807/havells-mcb-500x500.jpg', cat: 'electrical', type: 'SP MCB', discount: '5%' },
+    { id: 20, name: 'Finolex 2.5mm Wire', company: 'Finolex', price: 2100, img: 'https://m.media-amazon.com/images/I/61U-7IH6YQL._AC_UF1000,1000_QL80_.jpg', cat: 'electrical', type: 'copper (90m)', discount: '12%' },
+    { id: 21, name: 'Legrand Myrius Socket', company: 'Legrand', price: 150, img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTbzyIlb0AXG5B6CTtCmA4i5Hb-lkI2cf76AA&s', cat: 'electrical', type: '5A socket', discount: '7%' },
+    { id: 22, name: 'Astral CPVC 1/2"', company: 'Astral', price: 285, img: 'https://4.imimg.com/data4/IH/QO/ANDROID-38521685/product-500x500.jpeg', cat: 'plumbing', type: '10ft pipe', discount: '9%' },
+    { id: 23, name: 'Supreme PVC 1"', company: 'Supreme', price: 230, img: 'https://www.supreme.co.in/uploads/images/rYp2eJWqCU1H1V2HDsplxl8zEcIxNCcJcy7iH9dP.png', cat: 'plumbing', type: '10ft', discount: '6%' },
+    { id: 24, name: 'Jaquar Bath Tap', company: 'Jaquar', price: 1250, img: 'https://global.jaquar.com/images/thumbs/0052820_bath-shower-mixer-3-in-1-system-chrome_960.jpeg', cat: 'plumbing', type: 'chrome', discount: '15%' },
+  ];
+
+  // render all categories
+  function renderAll() {
+    const cementGrid = document.getElementById('cementGrid');
+    const steelGrid = document.getElementById('steelGrid');
+    const electricalGrid = document.getElementById('electricalGrid');
+    const plumbingGrid = document.getElementById('plumbingGrid');
+
+    cementGrid.innerHTML = '';
+    steelGrid.innerHTML = '';
+    electricalGrid.innerHTML = '';
+    plumbingGrid.innerHTML = '';
+
+    products.forEach(p => {
+      const card = `
+        <div class="card">
+          <img src="${p.img}" alt="${p.name}" onerror="this.src='https://via.placeholder.com/240x160?text=Image+Not+Available'">
+          <div class="card-body">
+            <h3>${p.name}</h3>
+            <span class="company-badge">${p.company || ''}</span>
+            <div class="spec-row">
+              <i class="fa fa-weight-hanging"></i> ${p.weight || p.type || ''} 
+              <i class="fa fa-tag"></i> ${p.discount || '0%'} off
+            </div>
+            <div class="price-block">
+              <span class="current-price">₹${Math.round(p.price * (1 - parseInt(p.discount||0)/100))}</span>
+              <span class="old-price">₹${p.price}</span>
+              <span class="discount">${p.discount}</span>
+            </div>
+            <button class="btn" onclick="addToCart(${p.id})"><i class="fa fa-cart-plus"></i> Add to Cart</button>
+          </div>
+        </div>
+      `;
+      if (p.cat === 'cement') cementGrid.innerHTML += card;
+      else if (p.cat === 'steel') steelGrid.innerHTML += card;
+      else if (p.cat === 'electrical') electricalGrid.innerHTML += card;
+      else if (p.cat === 'plumbing') plumbingGrid.innerHTML += card;
+    });
+  }
+
+  // cart functionality
+  let cart = [];
+  let isLoggedIn = false;
+
+  function toggleCart() { document.getElementById('cart').classList.toggle('open'); }
+  
+  function addToCart(id) {
+    if (!isLoggedIn) {
+      alert('Please login first to add items to cart');
+      showPage('login');
+      return;
+    }
+    const product = products.find(p => p.id === id);
+    cart.push(product);
+    updateCart();
+  }
+  
+  function removeFromCart(index) {
+    cart.splice(index, 1);
+    updateCart();
+  }
+  
+  function updateCart() {
+    let html = '';
+    let total = 0;
+    cart.forEach((p, idx) => {
+      const finalPrice = Math.round(p.price * (1 - parseInt(p.discount||0)/100));
+      total += finalPrice;
+      html += `
+        <div class="cart-item">
+          <img src="${p.img}" class="cart-item-img" onerror="this.src='https://via.placeholder.com/70?text=No+Image'">
+          <div>
+            <b>${p.name}</b><br>
+            ₹${finalPrice}
+            <div class="cart-qty">
+              <button onclick="removeFromCart(${idx})"><i class="fa fa-trash"></i></button>
+            </div>
+          </div>
+        </div>
+      `;
+    });
+    document.getElementById('cartItems').innerHTML = html || '<p>cart empty</p>';
+    document.getElementById('total').innerText = total;
+    document.getElementById('count').innerText = cart.length;
+  }
+
+  // Page navigation
+  function showPage(pageId) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active-page'));
+    document.getElementById(pageId).classList.add('active-page');
+    if (pageId === 'home') {
+      renderAll();
+    }
+    closeMenu();
+  }
+
+  // Login handler
+  function handleLogin(event) {
+    event.preventDefault();
+    isLoggedIn = true;
+    document.getElementById('loginBtn').style.display = 'none';
+    document.getElementById('logoutBtn').style.display = 'flex';
+    alert('Login successful!');
+    showPage('home');
+  }
+
+  // Logout handler
+  function logout() {
+    isLoggedIn = false;
+    cart = [];
+    updateCart();
+    document.getElementById('loginBtn').style.display = 'flex';
+    document.getElementById('logoutBtn').style.display = 'none';
+    alert('Logged out successfully!');
+    showPage('home');
+  }
+
+  // Mobile menu functions
+  function toggleMenu() {
+    document.getElementById('navbarMenu').classList.toggle('active');
+  }
+
+  function closeMenu() {
+    document.getElementById('navbarMenu').classList.remove('active');
+  }
+
+  // Initial render
+  renderAll();
+</script>
+</body>
+</html>
